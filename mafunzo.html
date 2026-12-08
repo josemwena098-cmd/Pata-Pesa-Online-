@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mafunzo 100 | Pata Pesa Online</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+<style>
+/* CSS Maalumu kwa ajili ya ukurasa huu wa Mafunzo */
+.hero{padding:60px 0; background:linear-gradient(135deg, var(--green-dark), var(--green)); color:#fff; text-align:center;}
+.hero h1{font-size:2.5rem; margin-bottom:15px;}
+.hero p{font-size:1.1rem; max-width:700px; margin:0 auto; opacity:0.9;}
+.tools { display: grid; grid-template-columns: 1fr auto; gap: 15px; margin-bottom: 30px; max-width: 800px; margin: 0 auto 30px; }
+.tools input, .tools select { width: 100%; padding: 15px; border: 1px solid #E5E7EB; border-radius: 12px; font-family: inherit; font-size: 1rem; outline: none; background: #fff; transition: 0.3s; }
+.tools input:focus, .tools select:focus { border-color: var(--green); box-shadow: 0 0 0 4px rgba(22,163,74,0.1); }
+.count { display: block; text-align: center; font-weight: 700; color: var(--green-dark); margin-bottom: 20px; }
+.empty { text-align: center; padding: 40px; color: var(--gray); font-size: 1.1rem; display: none; }
+</style>
+</head>
+<body>
+
+<header>
+    <div class="container">
+        <nav class="nav">
+            <a href="index.html" class="logo"><i class="fa-solid fa-seedling"></i> Pata Pesa</a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html" data-sw="Nyumbani" data-en="Home">Nyumbani</a></li>
+                <li><a href="mafunzo.html" class="active" data-sw="Mafunzo Yote" data-en="All Courses">Mafunzo Yote</a></li>
+            </ul>
+            <div style="display:flex; align-items:center;">
+                <button class="lang-switch">
+                    <i class="fa-solid fa-globe"></i>
+                    <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 7'><rect width='10' height='7' fill='%231EB53A'/><rect x='0' y='0' width='10' height='7' fill='%2300A3DD'/><polygon points='0,7 10,0 10,7 0,7' fill='%231EB53A'/><polygon points='0,7 10,0 6,0 0,4' fill='%23000'/><polygon points='0,7 4,7 10,3 10,0' fill='%23FCD116'/></svg>" class="flag-icon" alt="Flag">
+                    <span class="lang-text">SWAHILI</span>
+                </button>
+            </div>
+            <button class="menu-toggle" id="menuToggle"><i class="fa-solid fa-bars"></i></button>
+        </nav>
+    </div>
+</header>
+
+<section class="hero">
+    <div class="container">
+        <h1 data-sw="Mafunzo Yote 100" data-en="All 100 Courses">Mafunzo Yote 100</h1>
+        <p data-sw="Chagua somo, jifunze hatua kwa hatua na fanya mazoezi. Mafunzo yanahusu ujuzi wa kidigitali, biashara na matumizi ya teknolojia." data-en="Choose a course, learn step by step and practice. Courses cover digital skills, business and technology use.">Chagua somo, jifunze hatua kwa hatua na fanya mazoezi. Mafunzo yanahusu ujuzi wa kidigitali, biashara na matumizi ya teknolojia.</p>
+    </div>
+</section>
+
+<main class="container" style="padding: 40px 20px;">
+    
+    <div class="tools">
+        <input id="search" type="search" placeholder="🔍 Tafuta somo kwa jina au namba..." aria-label="Tafuta somo">
+        <select id="category" aria-label="Chagua kundi">
+            <option value="all">Makundi yote</option>
+            <option value="design">Design & Media</option>
+            <option value="web">Website & Technology</option>
+            <option value="writing">Writing & Services</option>
+            <option value="online">Fursa za Online</option>
+            <option value="business">Ujasiriamali</option>
+            <option value="ai">AI & Productivity</option>
+        </select>
+    </div>
+    
+    <span class="count" id="count">Masomo 100</span>
+    
+    <!-- Hapa ndipo JavaScript inapoweka Kadi -->
+    <div class="courses-grid" id="grid"></div>
+    <div class="empty" id="empty">Hakuna somo lililopatikana. Jaribu neno jingine.</div>
+</main>
+
+<footer>
+    <div class="container">
+        <div class="footer-bottom">
+            <p>© 2026 JOSVEXA WEB SOLUTION. <span data-sw="Haki zote zimehifadhiwa." data-en="All rights reserved.">Haki zote zimehifadhiwa.</span></p>
+            <span class="rgm-text"><i class="fa-solid fa-building-shield"></i> <span data-sw="Imesajiliwa na RGM COMPANY LIMITED" data-en="Registered by RGM COMPANY LIMITED">Imesajiliwa na RGM COMPANY LIMITED</span></span>
+        </div>
+    </div>
+</footer>
+
+<a href="https://wa.me/255772991908" class="wa-float" target="_blank"><i class="fa-brands fa-whatsapp"></i></a>
+
+<script src="script.js"></script>
+
+<script>
+// Data ya Mafunzo 100
+const lessons = [{"id": 1, "title": "Kutengeneza Logo za Biashara", "desc": "Jifunze kutengeneza alama za brand, kujenga portfolio na kutoa huduma ya logo kwa biashara."}, {"id": 2, "title": "Kutengeneza Poster za Matangazo", "desc": "Panga picha, rangi, maandishi na taarifa za mawasiliano kwenye poster za biashara."}, {"id": 3, "title": "Kutengeneza Thumbnails za YouTube", "desc": "Tengeneza thumbnail zenye mpangilio, contrast na maandishi yanayosomeka."}, {"id": 4, "title": "Kutengeneza Social Media Posts", "desc": "Tengeneza post za bidhaa, matangazo na elimu kwa mitandao ya kijamii."}, {"id": 5, "title": "Video Editing", "desc": "Jifunze kukata video, kuweka subtitles, transitions na sauti inayoruhusiwa."}, {"id": 6, "title": "Kutengeneza Intro na Outro za Video", "desc": "Tengeneza utambulisho mfupi wa mwanzo na mwisho wa video."}, {"id": 7, "title": "Photo Editing", "desc": "Boresha mwanga, rangi, cropping na picha za bidhaa kwa kutumia picha zenye ruhusa."}, {"id": 8, "title": "Kutengeneza Business Cards", "desc": "Panga jina, logo, huduma na mawasiliano kwenye kadi ya biashara."}, {"id": 9, "title": "Kutengeneza Flyers za Biashara", "desc": "Unda flyer yenye headline, bidhaa, bei na njia za mawasiliano."}, {"id": 10, "title": "Kutengeneza Brand Identity", "desc": "Andaa mwongozo wa rangi, font, logo na matumizi ya brand."}, {"id": 11, "title": "Kutengeneza Website za Biashara", "desc": "Jifunze HTML, CSS na JavaScript na tengeneza website ya biashara."}, {"id": 12, "title": "Kutengeneza Landing Pages", "desc": "Unda ukurasa mmoja wenye maelezo ya bidhaa na kitendo cha mteja."}, {"id": 13, "title": "WordPress Website Development", "desc": "Jifunze pages, themes, menus na plugins za WordPress."}, {"id": 14, "title": "Kutengeneza Online Store", "desc": "Jifunze product pages, katalogi, cart na mfumo wa oda."}, {"id": 15, "title": "Mobile App Design", "desc": "Panga screens, buttons na navigation ya app kwenye prototype."}, {"id": 16, "title": "UI/UX Design", "desc": "Jifunze wireframes, user flow na usability testing."}, {"id": 17, "title": "Kutengeneza Chatbots", "desc": "Unda bot ya FAQ na njia ya kumpeleka mteja kwa huduma ya binadamu."}, {"id": 18, "title": "Firebase Website Development", "desc": "Jifunze Authentication na database kwa project ndogo."}, {"id": 19, "title": "Website Maintenance", "desc": "Fanya updates, angalia broken links na boresha website."}, {"id": 20, "title": "Kutengeneza Email Templates", "desc": "Tengeneza muundo wa newsletter na email za biashara."}, {"id": 21, "title": "Kuandika Makala za Website", "desc": "Tafiti mada na andika makala sahihi, rahisi na yenye mpangilio."}, {"id": 22, "title": "Copywriting", "desc": "Andika ujumbe wa bidhaa unaoeleza faida na hatua ya mteja."}, {"id": 23, "title": "Translation Services", "desc": "Toa tafsiri ya Kiswahili na Kiingereza kwa kuzingatia maana na sarufi."}, {"id": 24, "title": "Transcription", "desc": "Sikiliza audio na andika yaliyosemwa, kisha hakiki majina na maneno."}, {"id": 25, "title": "Subtitle Creation", "desc": "Andika captions na ulinganishe muda wa maandishi na video."}, {"id": 26, "title": "Product Photography kwa Simu", "desc": "Jifunze mwanga wa kawaida, background safi na picha za bidhaa kwa simu."}, {"id": 27, "title": "Kuhariri Picha za Bidhaa", "desc": "Safisha background na panga picha za bidhaa kwa katalogi."}, {"id": 28, "title": "Kusimamia Social Media za Biashara", "desc": "Panga kalenda ya post, majibu ya wateja na takwimu za ukurasa."}, {"id": 29, "title": "Kutengeneza Content Calendar", "desc": "Panga mada, tarehe na aina za maudhui kwa mwezi mzima."}, {"id": 30, "title": "Kutengeneza Presentations", "desc": "Tengeneza slides zenye mpangilio wa mada, picha na ujumbe."}, {"id": 31, "title": "Kutengeneza E-books", "desc": "Panga sura, maandishi na muundo wa kitabu cha kidigitali."}, {"id": 32, "title": "Kutengeneza Digital Downloads", "desc": "Andaa faili zinazoweza kupakuliwa kama checklists na worksheets."}, {"id": 33, "title": "Kutengeneza CV za Kisasa", "desc": "Panga elimu, ujuzi na uzoefu kwenye CV inayosomeka."}, {"id": 34, "title": "Kufundisha Online", "desc": "Andaa somo, mazoezi na ratiba ya kufundisha kupitia mtandao."}, {"id": 35, "title": "Kuanzisha Podcast", "desc": "Panga mada, kurekodi mazungumzo na kuhariri sauti."}, {"id": 36, "title": "Kutengeneza Sauti za Asili", "desc": "Rekodi sauti za mazingira kwa ruhusa na kuzisafisha kwa matumizi ya media."}, {"id": 37, "title": "Kutengeneza Sound Effects", "desc": "Unda sauti fupi za UI, video au michezo kwa kutumia sauti ulizotengeneza."}, {"id": 38, "title": "Kutengeneza Mobile Apps za Mwanzo", "desc": "Jifunze kupanga mahitaji na kutengeneza app rahisi ya majaribio."}, {"id": 39, "title": "Kutengeneza Online Courses", "desc": "Gawa mada katika vipindi, mazoezi na tathmini."}, {"id": 40, "title": "Kufanya Data Entry", "desc": "Ingiza na hakiki taarifa kwenye spreadsheet kwa usahihi."}, {"id": 41, "title": "Kazi za Virtual Assistant", "desc": "Saidia kupanga ratiba, nyaraka na mawasiliano ya kazi."}, {"id": 42, "title": "Kutengeneza Spreadsheet za Biashara", "desc": "Panga bidhaa, mauzo na taarifa kwa kutumia sheets."}, {"id": 43, "title": "Kusimamia Oda za Online", "desc": "Tengeneza mfumo rahisi wa kufuatilia oda na hali ya delivery."}, {"id": 44, "title": "Customer Support Online", "desc": "Jibu maswali ya wateja kwa lugha ya heshima na taarifa sahihi."}, {"id": 45, "title": "Kutengeneza Infographics", "desc": "Badilisha taarifa kuwa picha yenye maelezo mafupi na wazi."}, {"id": 46, "title": "Kutengeneza Mockups za Bidhaa", "desc": "Onyesha design kwenye mfano wa bidhaa kwa presentation."}, {"id": 47, "title": "Kutengeneza Certificates", "desc": "Tengeneza cheti chenye jina, tarehe na muundo wa kuchapishwa."}, {"id": 48, "title": "Kutengeneza Menus za Migahawa", "desc": "Panga vyakula, bei na maelezo kwenye menu ya biashara."}, {"id": 49, "title": "Kutengeneza Invitations", "desc": "Unda mialiko ya matukio yenye taarifa zote muhimu."}, {"id": 50, "title": "Kufanya Research ya Mtandaoni", "desc": "Tafuta taarifa kutoka vyanzo vya kuaminika na andaa muhtasari."}, {"id": 51, "title": "Kuuza Bidhaa kupitia WhatsApp", "desc": "Panga katalogi, picha, bei na njia ya kupokea oda."}, {"id": 52, "title": "Kutangaza Biashara za Wengine", "desc": "Tengeneza makubaliano ya wazi ya matangazo na biashara."}, {"id": 53, "title": "Kutengeneza TikTok za Elimu", "desc": "Andaa video fupi za elimu zenye taarifa zilizohakikiwa."}, {"id": 54, "title": "Kusimamia Instagram ya Biashara", "desc": "Panga post, stories na majibu ya wateja kwa ratiba."}, {"id": 55, "title": "Huduma za CV kwa Wanafunzi", "desc": "Saidia kupanga CV na kuandika taarifa za kweli za mwombaji."}, {"id": 56, "title": "Kuuza Picha Ulizopiga", "desc": "Piga picha zako mwenyewe na uza kwa leseni inayofafanua matumizi."}, {"id": 57, "title": "Kutengeneza Templates za Biashara", "desc": "Unda templates za ratiba, orodha au fomu za biashara."}, {"id": 58, "title": "Kufundisha Matumizi ya Simu", "desc": "Fundisha watu kutumia apps na mipangilio ya simu kwa usalama."}, {"id": 59, "title": "Kutengeneza Website ya Duka la Eneo", "desc": "Tengeneza ukurasa wa huduma, bidhaa na mawasiliano ya duka."}, {"id": 60, "title": "Kuuza Design Bundles", "desc": "Unganisha designs zako asilia na eleza leseni ya matumizi."}, {"id": 61, "title": "Kutengeneza Maudhui ya Elimu", "desc": "Andaa maudhui ya kujifunza kwa mada moja na mifano."}, {"id": 62, "title": "Kuwa Mwakala wa Oda", "desc": "Unganisha mnunuzi na muuzaji kwa makubaliano ya wazi."}, {"id": 63, "title": "Kuuza Vifaa vya Simu Online", "desc": "Tangaza bidhaa halisi, bei na masharti ya delivery."}, {"id": 64, "title": "Kutengeneza Video za Biashara", "desc": "Tengeneza video fupi za bidhaa kwa idhini ya mwenye biashara."}, {"id": 65, "title": "Kuanzisha Blog ya Kiswahili", "desc": "Chagua niche, andika makala na jenga wasomaji kwa ubora."}, {"id": 66, "title": "Biashara ya Juice", "desc": "Panga gharama, usafi, ubora na bei ya juice."}, {"id": 67, "title": "Biashara ya Chips na Mayai", "desc": "Hesabu malighafi, usafi wa chakula na gharama za uendeshaji."}, {"id": 68, "title": "Biashara ya Nguo", "desc": "Chagua bidhaa, panga stock na huduma kwa wateja."}, {"id": 69, "title": "Kuuza Mayai", "desc": "Panga upatikanaji, uhifadhi na usambazaji wa mayai."}, {"id": 70, "title": "Huduma ya Kufua na Kupiga Pasi", "desc": "Panga bei, ratiba na utunzaji wa nguo za wateja."}, {"id": 71, "title": "Biashara ya Mkaa kwa Uwajibikaji", "desc": "Chunguza chanzo halali na zingatia njia mbadala rafiki kwa mazingira."}, {"id": 72, "title": "Kuuza Maji ya Kunywa", "desc": "Zingatia usafi, chanzo salama na uhifadhi sahihi."}, {"id": 73, "title": "Biashara ya Matunda", "desc": "Chagua matunda bora, punguza upotevu na panga bei."}, {"id": 74, "title": "Huduma ya Kinyozi", "desc": "Panga vifaa, usafi, huduma na uaminifu kwa wateja."}, {"id": 75, "title": "Biashara ya Vifaa vya Simu", "desc": "Chagua accessories zenye ubora na eleza warranty au masharti."}, {"id": 76, "title": "AI kupanga na kusafisha data", "desc": "Tumia AI kusaidia kutambua makosa na kupanga data, kisha hakiki matokeo."}, {"id": 77, "title": "AI kusaidia fomula za spreadsheet", "desc": "Tengeneza fomula za jumla na uchambuzi wa data, kisha zijaribu."}, {"id": 78, "title": "OCR: picha kuwa maandishi", "desc": "Tumia OCR kuhamisha maandishi kutoka picha na uhakiki makosa."}, {"id": 79, "title": "Kutengeneza Mind Maps kwa AI", "desc": "Badilisha mada kuwa ramani ya mawazo ya kujifunzia."}, {"id": 80, "title": "Kutengeneza Maswali ya Kujipima", "desc": "Tengeneza maswali ya mazoezi na majibu ya kuhakiki."}, {"id": 81, "title": "Kupanga Ratiba kwa AI", "desc": "Panga kazi na vipaumbele kulingana na muda unaopatikana."}, {"id": 82, "title": "Kutengeneza Checklists kwa AI", "desc": "Unda orodha ya hatua za kufuata kwenye kazi au mradi."}, {"id": 83, "title": "Kuandaa Kamusi ya Istilahi", "desc": "Tengeneza orodha ya maneno ya kitaalamu na maana zake."}, {"id": 84, "title": "Kueleza Takwimu kwa Lugha Rahisi", "desc": "Andaa muhtasari wa takwimu bila kubadilisha maana yake."}, {"id": 85, "title": "Kuchambua Maoni ya Wateja", "desc": "Panga maoni kwa mada na tambua mambo yanayojirudia."}, {"id": 86, "title": "Kupanga Katalogi ya Bidhaa", "desc": "Panga bidhaa kwa aina, jina na taarifa zake."}, {"id": 87, "title": "Kuandaa FAQ ya Biashara", "desc": "Tengeneza maswali yanayoulizwa mara kwa mara na majibu sahihi."}, {"id": 88, "title": "Kupanga Faili na Nyaraka", "desc": "Unda mfumo wa majina na makundi ya faili."}, {"id": 89, "title": "Kuandika Muhtasari wa Mikutano", "desc": "Panga notes kuwa mada, maamuzi na hatua zinazofuata."}, {"id": 90, "title": "Kupanga Matumizi ya Biashara", "desc": "Ainisha matumizi na tengeneza muundo wa kufuatilia bajeti."}, {"id": 91, "title": "Kuandaa Taarifa za Katalogi", "desc": "Panga vipimo, rangi na maelezo ya bidhaa kwa uwazi."}, {"id": 92, "title": "Kuandika Maelekezo ya Bidhaa", "desc": "Andaa maelekezo kwa kutumia taarifa sahihi za mtengenezaji."}, {"id": 93, "title": "Kuandaa Istilahi za Biashara", "desc": "Eleza maneno ya biashara kwa wanafunzi au wanaoanza."}, {"id": 94, "title": "Kutengeneza Mazoezi ya Hesabu", "desc": "Andaa mifano ya kujifunzia na hakiki majibu."}, {"id": 95, "title": "Kutengeneza Study Planner", "desc": "Panga mada, muda wa kujifunza na mapumziko."}, {"id": 96, "title": "Orodha ya Vifaa vya Mradi", "desc": "Panga vifaa na mahitaji kulingana na mradi na bajeti."}, {"id": 97, "title": "Kupanga Mfumo wa Kuhifadhi Taarifa", "desc": "Panga taarifa kwa makundi ili ziwe rahisi kutafuta."}, {"id": 98, "title": "Checklist ya Ubora wa Huduma", "desc": "Tengeneza orodha ya kukagua viwango vya huduma."}, {"id": 99, "title": "Muundo wa Ripoti ya Biashara", "desc": "Panga ripoti yenye utangulizi, matokeo na mapendekezo."}, {"id": 100, "title": "Mpango wa Kuboresha Huduma", "desc": "Tambua changamoto, weka malengo na hatua za kuboresha huduma."}];
+
+const grid = document.getElementById('grid');
+const search = document.getElementById('search');
+const category = document.getElementById('category');
+const count = document.getElementById('count');
+const empty = document.getElementById('empty');
+
+function groupFor(id){
+    if(id<=10)return 'design';
+    if(id<=20)return 'web';
+    if(id<=25)return 'writing';
+    if(id<=50)return 'online';
+    if(id<=75)return 'business';
+    return 'ai';
+}
+
+function groupLabel(g){
+    return {
+        design:'Design & Media', web:'Website & Technology', writing:'Writing & Services', 
+        online:'Fursa za Online', business:'Ujasiriamali', ai:'AI & Productivity'
+    }[g] || 'Mafunzo';
+}
+
+// Hapa ndipo tunapoweka Picha HALISI kulingana na Kundi
+function getImageForGroup(group, id) {
+    const images = {
+        design: "https://images.unsplash.com/photo-1626785779624-6c2d3b4b0e1b?q=80&w=800&auto=format&fit=crop",
+        web: "https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=800&auto=format&fit=crop",
+        writing: "https://images.unsplash.com/photo-1455390582262-044cdead277a?q=80&w=800&auto=format&fit=crop",
+        online: "https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?q=80&w=800&auto=format&fit=crop",
+        business: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?q=80&w=800&auto=format&fit=crop",
+        ai: "https://images.unsplash.com/photo-1620712943543-bcc4688e7485?q=80&w=800&auto=format&fit=crop"
+    };
+    return images[group] || images.design;
+}
+
+function escapeHtml(s){
+    return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+function render(){
+    const q = search.value.trim().toLowerCase();
+    const cat = category.value;
+    const filtered = lessons.filter(l => (!q || (l.title+' '+l.desc+' '+l.id).toLowerCase().includes(q)) && (cat==='all' || groupFor(l.id)===cat));
+    
+    grid.innerHTML = filtered.map(l => {
+        const group = groupFor(l.id);
+        const imgSrc = getImageForGroup(group, l.id);
+        
+        return `
+        <article class="course-card">
+            <div class="course-img">
+                <img src="${imgSrc}" alt="${l.title}">
+            </div>
+            <div class="course-body">
+                <span class="course-level">SOMO ${String(l.id).padStart(2,'0')} • ${groupLabel(group)}</span>
+                <h3>${escapeHtml(l.title)}</h3>
+                <p>${escapeHtml(l.desc)}</p>
+                <a class="course-link" href="somo.html?id=${l.id}">Soma Zaidi <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+        </article>`;
+    }).join('');
+    
+    count.textContent = `Masomo ${filtered.length} / 100`;
+    empty.style.display = filtered.length ? 'none' : 'block';
+}
+
+search.addEventListener('input', render);
+category.addEventListener('change', render);
+render();
+</script>
+</body>
+</html>

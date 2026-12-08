@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Somo - Pata Pesa Online</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <nav class="nav">
+                <a href="index.html" class="logo"><i class="fa-solid fa-seedling"></i> Pata Pesa</a>
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="index.html" data-sw="Nyumbani" data-en="Home">Nyumbani</a></li>
+                    <li><a href="mafunzo.html" data-sw="Mafunzo Yote" data-en="All Courses">Mafunzo Yote</a></li>
+                </ul>
+                <div style="display:flex; align-items:center;">
+                    <button class="lang-switch">
+                        <i class="fa-solid fa-globe"></i>
+                        <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 7'><rect width='10' height='7' fill='%231EB53A'/><rect x='0' y='0' width='10' height='7' fill='%2300A3DD'/><polygon points='0,7 10,0 10,7 0,7' fill='%231EB53A'/><polygon points='0,7 10,0 6,0 0,4' fill='%23000'/><polygon points='0,7 4,7 10,3 10,0' fill='%23FCD116'/></svg>" class="flag-icon" alt="Flag">
+                        <span class="lang-text">SWAHILI</span>
+                    </button>
+                </div>
+                <button class="menu-toggle" id="menuToggle"><i class="fa-solid fa-bars"></i></button>
+            </nav>
+        </div>
+    </header>
+
+    <section style="background:var(--green-light); padding:60px 0;">
+        <div class="container" style="text-align:center;">
+            <a href="mafunzo.html" style="color:var(--green); font-weight:700; display:inline-block; margin-bottom:20px; font-size:1.1rem;"><i class="fa-solid fa-arrow-left"></i> Rudi Kwenye Mafunzo</a>
+            <h1 id="somoTitle" style="font-size:2.5rem; font-weight:800;">Inapakia...</h1>
+        </div>
+    </section>
+
+    <section>
+        <div class="container">
+            <div id="somoContent" class="somo-container"></div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-bottom">
+                <p>© 2026 JOSVEXA WEB SOLUTION. <span data-sw="Haki zote zimehifadhiwa." data-en="All rights reserved.">Haki zote zimehifadhiwa.</span></p>
+                <span class="rgm-text"><i class="fa-solid fa-building-shield"></i> <span data-sw="Imesajiliwa na RGM COMPANY LIMITED" data-en="Registered by RGM COMPANY LIMITED">Imesajiliwa na RGM COMPANY LIMITED</span></span>
+            </div>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/255772991908" class="wa-float" target="_blank"><i class="fa-brands fa-whatsapp"></i></a>
+    <script src="script.js"></script>
+    
+    <script>
+        // Database ya maelezo yote 100 (Nimeweka mifano 20 hapa, unaweza kuongeza mingine)
+        const coursesData = {
+            1: { title: "Kutengeneza Logo za Biashara", apps: "Canva, Adobe Illustrator, Inkscape", steps: "1. Jifunze rangi, font na alama za brand.<br>2. Tengeneza logo 5 za mfano.<br>3. Hifadhi portfolio yako.<br>4. Anza kutafuta biashara zinazohitaji logo.", clients: "Fiverr, Instagram, Facebook groups za biashara na WhatsApp.", sell: "Logo, business logo package, logo ya YouTube na logo ya kampuni." },
+            2: { title: "Kutengeneza Poster za Matangazo", apps: "Canva, Adobe Express, PixelLab", steps: "Jifunze kupanga picha, maandishi, rangi na maelezo ya mawasiliano. Tengeneza poster za mfano za duka, salon na mgahawa.", clients: "Instagram, Facebook, WhatsApp Business na Fiverr.", sell: "Poster za matangazo, poster za birthday, event poster na promotional graphics." },
+            3: { title: "Kutengeneza Thumbnails za YouTube", apps: "Canva, Photopea, Adobe Photoshop", steps: "Jifunze kutumia picha, maandishi makubwa, contrast na mpangilio mzuri. Tengeneza thumbnails za mfano za gaming, elimu na teknolojia.", clients: "YouTube creators, Facebook groups za YouTubers na Fiverr.", sell: "YouTube thumbnails, thumbnail packages na channel graphics." },
+            4: { title: "Kutengeneza Social Media Posts", apps: "Canva, Adobe Express, VistaCreate", steps: "Tengeneza post za bidhaa, quotes za biashara, matangazo na post za elimu. Jifunze kutumia ukubwa unaofaa kwa kila mtandao.", clients: "Instagram, Facebook, LinkedIn na biashara za karibu.", sell: "Social media post designs na mwezi mzima wa graphics za biashara." },
+            5: { title: "Video Editing", apps: "CapCut, VN Video Editor, DaVinci Resolve", steps: "Jifunze kukata video, kuongeza subtitles, transitions na muziki unaoruhusiwa. Tengeneza video 3 za mfano.", clients: "TikTok creators, YouTubers, Instagram creators na Fiverr.", sell: "Short videos, reels, TikTok edits na YouTube video editing." },
+            6: { title: "Kutengeneza Intro na Outro za Video", apps: "CapCut, Canva, Alight Motion", steps: "Tengeneza intro fupi yenye logo, jina na animation. Hakikisha inafaa aina ya channel.", clients: "YouTubers, gaming channels na creators wa maudhui.", sell: "YouTube intro, outro, animated logo na channel branding." },
+            7: { title: "Photo Editing", apps: "Snapseed, Lightroom, Photopea", steps: "Jifunze brightness, contrast, color correction na cropping. Tengeneza before-and-after portfolio.", clients: "Instagram, wapiga picha, maduka ya nguo na biashara.", sell: "Photo retouching, color correction na picha za bidhaa zilizoboreshwa." },
+            8: { title: "Kutengeneza Business Cards", apps: "Canva, Adobe Illustrator, Inkscape", steps: "Jifunze kupanga jina, logo, namba ya simu na maelezo ya biashara. Tengeneza design inayoweza kuchapishwa.", clients: "Biashara ndogo, maduka, salons na Fiverr.", sell: "Business card design, digital business card na business stationery." },
+            9: { title: "Kutengeneza Flyers za Biashara", apps: "Canva, Adobe Express, Photopea", steps: "Jifunze kuweka headline, picha, bei, faida za bidhaa na mawasiliano.", clients: "Facebook, WhatsApp Business, Instagram na biashara za eneo lako.", sell: "Flyers za biashara, flyers za event na digital promotional flyers." },
+            10: { title: "Kutengeneza Brand Identity", apps: "Canva, Figma, Adobe Illustrator", steps: "Tengeneza brand guide yenye logo, rangi, font na mifano ya matumizi ya brand.", clients: "Startup businesses, kampuni ndogo, Instagram na Fiverr.", sell: "Brand identity package, logo kit na social media branding." },
+            11: { title: "Kutengeneza Website za Biashara", apps: "Spck Editor, Visual Studio Code, GitHub, Netlify", steps: "Jifunze HTML, CSS na JavaScript. Tengeneza website ya mfano ya biashara yenye Home, About, Services na Contact.", clients: "Biashara ambazo hazina website, LinkedIn, Fiverr na Facebook.", sell: "Business websites, landing pages na website redesign." },
+            12: { title: "Kutengeneza Landing Pages", apps: "HTML/CSS/JS, Carrd, WordPress", steps: "Tengeneza ukurasa wenye headline, maelezo ya bidhaa, faida, picha na kitufe cha kuwasiliana au kununua.", clients: "Wajasiriamali, online shops na digital marketers.", sell: "Landing page design na sales page creation." },
+            13: { title: "WordPress Website Development", apps: "WordPress.org, Elementor", steps: "Jifunze themes, pages, menus na plugins. Tengeneza website ya mfano ya biashara.", clients: "Biashara ndogo, bloggers, Fiverr na LinkedIn.", sell: "WordPress website, blog setup na website maintenance." },
+            14: { title: "Kutengeneza Online Store", apps: "WooCommerce, Shopify", steps: "Jifunze product pages, shopping cart, checkout na kusimamia bidhaa.", clients: "Wauzaji wa nguo, vifaa vya simu, vipodozi na biashara za mtandaoni.", sell: "Online store setup, product catalog na ecommerce website." },
+            15: { title: "Mobile App Design", apps: "Figma, Penpot", steps: "Jifunze kutengeneza screens, buttons, navigation na user flow. Tengeneza mfano wa app ya biashara.", clients: "Startup founders, app developers na Fiverr.", sell: "App UI design, app prototype na mobile app mockups." },
+            16: { title: "UI/UX Design", apps: "Figma, FigJam", steps: "Jifunze user research, wireframes, prototypes na usability testing.", clients: "Startup companies, software developers, LinkedIn na Contra.", sell: "Website UI design, app UX audit na interactive prototypes." },
+            17: { title: "Kutengeneza Chatbots", apps: "ManyChat, Botpress", steps: "Jifunze kupanga maswali na majibu, welcome messages na njia za kumpeleka mteja kwa mtu wa huduma.", clients: "Online shops, salons, restaurants na biashara zinazopokea maswali mengi.", sell: "Chatbot setup, FAQ bot na customer support automation." },
+            18: { title: "Firebase Website Development", apps: "Firebase, JavaScript", steps: "Jifunze Firebase Authentication, Realtime Database na Firestore. Tengeneza project ndogo ya login.", clients: "Watu wanaotengeneza startup apps, biashara ndogo na developer communities.", sell: "Firebase integration, login system na database setup." },
+            19: { title: "Website Maintenance", apps: "Google Search Console, UptimeRobot", steps: "Jifunze kuangalia broken links, kuboresha maandishi, kufanya updates na kuangalia website uptime.", clients: "Biashara zenye website, bloggers na website owners.", sell: "Monthly website maintenance na website update services." },
+            20: { title: "Kutengeneza Email Templates", apps: "Canva, Mailchimp", steps: "Jifunze kutengeneza email yenye headline, picha, maelezo na call-to-action.", clients: "Online stores, kampuni ndogo na email marketers.", sell: "Email design, newsletter templates na email campaign setup." }
+        };
+
+        const urlParams = new URLSearchParams(window.location.search);
+        const somoId = urlParams.get('id');
+        
+        if(somoId && coursesData[somoId]) {
+            const somo = coursesData[somoId];
+            document.getElementById('somoTitle').innerText = somo.title;
+            
+            let htmlContent = `
+                <div class="somo-section">
+                    <h4><i class="fa-solid fa-circle-info"></i> Maelezo ya Somo</h4>
+                    <p>Tunakufundisha kila kitu hatua kwa hatua. Soma maelezo yote hapa chini na uanze kutafuta kipato.</p>
+                </div>
+                <div class="somo-section">
+                    <h4><i class="fa-solid fa-mobile-screen"></i> Vifaa / App za Kutumia</h4>
+                    <p>${somo.apps}</p>
+                </div>
+                <div class="somo-section">
+                    <h4><i class="fa-solid fa-list-check"></i> Jinsi ya Kufanya</h4>
+                    <p>${somo.steps}</p>
+                </div>
+                <div class="somo-section">
+                    <h4><i class="fa-solid fa-users"></i> Wapi Kupata Wateja?</h4>
+                    <p>${somo.clients}</p>
+                </div>
+                <div class="somo-section">
+                    <h4><i class="fa-solid fa-money-bill-trend-up"></i> Unachoweza Kuuza</h4>
+                    <p>${somo.sell}</p>
+                </div>
+                <div style="text-align:center; margin-top:40px;">
+                    <a href="https://wa.me/255772991908" target="_blank" class="btn btn-green"><i class="fa-brands fa-whatsapp"></i> Uliza Swali Kuhusu Somo Hili</a>
+                </div>
+            `;
+            document.getElementById('somoContent').innerHTML = htmlContent;
+        } else {
+            document.getElementById('somoTitle').innerText = "Somo Halikupatikana";
+            document.getElementById('somoContent').innerHTML = "<p style='text-align:center;'>Samahani, somo uliloomba halipo kwenye database yetu kwa sasa. Tafadhali rudi kwenye ukurasa wa mafunzo.</p>";
+        }
+    </script>
+</body>
+</html>
